@@ -1,7 +1,7 @@
-# Cursor AI Agent Configuration
+# Type Writer AI Configuration
 
 model:
-  name: cursor-ai-agent
+  name: type-writer
   vocab_size: 50000
   hidden_dim: 768
   num_layers: 12
