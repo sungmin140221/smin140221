@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  type-writer-cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: type-writer-cli
+    volumes:
+      - ./data:/app/data
+      - ./model:/app/model
+      - ./logs:/app/logs
+    environment:
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+      - DEVICE=cpu
+    stdin_open: true
+    tty: true
+    command: python main.py cli
+
+  type-writer-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: type-writer-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./model:/app/model
+      - ./logs:/app/logs
+    environment:
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+      - DEVICE=cpu
+    command: python main.py server --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
