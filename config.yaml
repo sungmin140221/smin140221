@@ -1,0 +1,61 @@
+# Cursor AI Agent Configuration
+
+model:
+  name: cursor-ai-agent
+  vocab_size: 50000
+  hidden_dim: 768
+  num_layers: 12
+  num_heads: 12
+  intermediate_dim: 3072
+  max_seq_length: 4096
+  dropout: 0.1
+  activation: "gelu"
+  position_embedding: "rope"  # Rotary Position Embeddings
+
+training:
+  batch_size: 32
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  epochs: 10
+  warmup_steps: 1000
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  device: cuda
+  num_gpus: 1
+  distributed: false
+  mixed_precision: "fp16"
+
+data:
+  dataset: "wikitext"
+  dataset_config: "wikitext-103-v1"
+  validation_split: 0.1
+  test_split: 0.1
+  max_samples: null
+  cache_dir: "./data/cache"
+
+inference:
+  max_length: 512
+  temperature: 0.7
+  top_k: 50
+  top_p: 0.95
+  num_beams: 1
+  repetition_penalty: 1.2
+
+agent:
+  memory_size: 100
+  search_enabled: true
+  search_api: "tavily"
+  cache_search_results: true
+  modes:
+    - "chat"
+    - "search"
+    - "code"
+    - "analysis"
+    - "research"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  reload: false
+  log_level: "info"
